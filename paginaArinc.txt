@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selección de Sistemas e Instrumentos</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+  }
+
+  .contenedor {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 25px;
+    width: 350px;
+    text-align: center;
+  }
+
+  select, input, button {
+    width: 80%;
+    margin: 10px 0;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+  }
+
+  button {
+    background-color: #0078D4;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #005EA6;
+  }
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+  <h2>Selección de Instrumentos</h2>
+
+  <!-- Primer combo -->
+  <label for="grupo">Seleccione un grupo:</label><br>
+  <select id="grupo">
+    <option value="">-- Seleccione --</option>
+    <option value="motor">Motor</option>
+    <option value="navegacion">Navegación</option>
+    <option value="controlVuelo">Control de Vuelo</option>
+  </select><br>
+
+  <!-- Segundo combo -->
+  <label for="instrumento">Seleccione un instrumento:</label><br>
+  <select id="instrumento" disabled>
+    <option value="">-- Seleccione un grupo primero --</option>
+  </select><br>
+
+  <!-- Campo de valor -->
+  <div id="valorContainer" style="display:none;">
+    <label for="valor">Ingrese un valor:</label><br>
+    <input type="number" id="valor" placeholder="Ej: 1500"><br>
+    <button id="agregarBtn">Agregar valor</button>
+  </div>
+
+</div>
+
+<script>
+  const grupoSelect = document.getElementById("grupo");
+  const instrumentoSelect = document.getElementById("instrumento");
+  const valorContainer = document.getElementById("valorContainer");
+  const agregarBtn = document.getElementById("agregarBtn");
+
+  const instrumentosPorGrupo = {
+    motor: ["Altímetro", "Anemómetro"],
+    navegacion: ["Radar", "GPS"],
+    controlVuelo: ["Giroscopio", "Indicador de Rumbo"]
+  };
+
+  grupoSelect.addEventListener("change", () => {
+    const grupo = grupoSelect.value;
+    instrumentoSelect.innerHTML = ""; // limpiar opciones previas
+    valorContainer.style.display = "none";
+
+    if (grupo && instrumentosPorGrupo[grupo]) {
+      instrumentoSelect.disabled = false;
+
+      const instrumentos = instrumentosPorGrupo[grupo];
+      instrumentos.forEach(inst => {
+        const option = document.createElement("option");
+        option.value = inst;
+        option.textContent = inst;
+        instrumentoSelect.appendChild(option);
+      });
+      instrumentoSelect.insertAdjacentHTML("afterbegin", `<option value="">-- Seleccione --</option>`);
+    } else {
+      instrumentoSelect.disabled = true;
+      instrumentoSelect.innerHTML = '<option value="">-- Seleccione un grupo primero --</option>';
+    }
+  });
+
+  instrumentoSelect.addEventListener("change", () => {
+    if (instrumentoSelect.value) {
+      valorContainer.style.display = "block";
+    } else {
+      valorContainer.style.display = "none";
+    }
+  });
+
+  agregarBtn.addEventListener("click", () => {
+    const valor = document.getElementById("valor").value;
+    const instrumento = instrumentoSelect.value;
+    if (valor) {
+      alert(`Valor agregado al ${instrumento}: ${valor}`);
+    } else {
+      alert("Por favor, ingrese un valor antes de continuar.");
+    }
+  });
+</script>
+
+</body>
+</html>
